@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radhika Ramsen | Data Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5CF6;
+            --secondary: #EC4899;
+            --accent: #06B6D4;
+            --dark: #0F172A;
+            --mid-dark: #1E293B;
+            --light: #F8FAFC;
+            --text-primary: #FFFFFF;
+            --text-secondary: #94A3B8;
+        }
+
+        [data-theme="light"] {
+            --dark: #FFFFFF;
+            --mid-dark: #F1F5F9;
+            --light: #0F172A;
+            --text-primary: #0F172A;
+            --text-secondary: #64748B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--mid-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+
+        .theme-toggle span {
+            font-size: 16px;
+        }
+
+        #theme-text {
+            font-size: 12px;
+        }
+
+        /* Share Button */
+        .share-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(10, 132, 255, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-button:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 15px 40px rgba(10, 132, 255, 0.6);
+        }
+
+        /* Share Modal */
+        .share-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .share-modal.active {
+            display: flex;
+        }
+
+        .share-modal-content {
+            background: var(--mid-dark);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .share-modal h3 {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .share-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .share-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-option:hover {
+            background: rgba(10, 132, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .share-option span {
+            font-size: 24px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* Animated background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .data-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.6;
+            box-shadow: 0 0 10px var(--secondary);
+        }
+
+        .particle:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 30%; top: 40%; animation-delay: 2s; }
+        .particle:nth-child(3) { left: 50%; top: 10%; animation-delay: 4s; }
+        .particle:nth-child(4) { left: 70%; top: 60%; animation-delay: 1s; }
+        .particle:nth-child(5) { left: 85%; top: 30%; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 20%; top: 80%; animation-delay: 5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-30px) translateX(20px); }
+            50% { transform: translateY(-60px) translateX(-20px); }
+            75% { transform: translateY(-30px) translateX(20px); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(10, 132, 255, 0.1);
+            border: 1px solid rgba(10, 132, 255, 0.3);
+            border-radius: 20px;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .hero h1 {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 80px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(10, 132, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* 3D Card Tilt Effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .tilt-card:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.02);
+        }
+
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .stat-card {
+            background: var(--mid-dark);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 40px rgba(10, 132, 255, 0.2);
+        }
+
+        .stat-number {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Section Titles */
+        .section {
+            padding: 80px 0;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .section-title {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* Experience Timeline */
+        .experience-timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -45px;
+            top: 10px;
+            width: 16px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--dark);
+            box-shadow: 0 0 20px rgba(10, 132, 255, 0.6);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .experience-card {
+            background: var(--mid-dark);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+        }
+
+        .experience-card:hover {
+            transform: translateX(10px);
+            border-color: var(--primary);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .experience-title {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .experience-company {
+            color: var(--primary);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .experience-date {
+            color: var(--text-secondary);
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 20px;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .experience-card li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 15px;
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .experience-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: var(--mid-dark);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .skill-category h3 {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: rgba(10, 132, 255, 0.2);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--mid-dark);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(10, 132, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(10, 132, 255, 0.3);
+        }
+
+        .project-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .project-card h3 {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tech-item {
+            padding: 6px 12px;
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 15px;
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .cert-card {
+            background: linear-gradient(135deg, rgba(10, 132, 255, 0.1), rgba(0, 212, 170, 0.1));
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(10, 132, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cert-card::before {
+            content: '✓';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 40px;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .cert-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(10, 132, 255, 0.3);
+        }
+
+        .cert-card h3 {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .cert-validity {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Articles Section */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .article-card {
+            background: var(--mid-dark);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .article-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(10, 132, 255, 0.3);
+        }
+
+        .article-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, rgba(10, 132, 255, 0.2), rgba(0, 212, 170, 0.2));
+        }
+
+        .article-content {
+            padding: 30px;
+        }
+
+        .article-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .article-card h3 {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .article-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .article-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(10, 132, 255, 0.1);
+            border: 1px solid rgba(10, 132, 255, 0.3);
+            border-radius: 15px;
+            font-size: 11px;
+            color: var(--primary);
+            margin-right: 8px;
+            margin-top: 10px;
+        }
+
+        .view-all-articles {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .view-all-articles a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .view-all-articles a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(10, 132, 255, 0.4);
+        }
+
+        /* Article Filter */
+        .article-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(10, 132, 255, 0.2);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .article-search {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .article-search input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            background: var(--mid-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            color: var(--text-primary);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .article-search input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(10, 132, 255, 0.3);
+        }
+
+        .article-search::after {
+            content: '🔍';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 40px auto 0;
+            background: var(--mid-dark);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--dark);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(10, 132, 255, 0.4);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(0, 212, 170, 0.2);
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .form-message.error {
+            background: rgba(255, 107, 157, 0.2);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(180deg, transparent, rgba(10, 132, 255, 0.05));
+            border-radius: 32px;
+            margin-top: 80px;
+        }
+
+        .contact-section h2 {
+            font-family: 'Epilogue', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .contact-section p {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            padding: 16px 32px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-link:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--dark);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(10, 132, 255, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 80px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .projects-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark/light mode">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-text">Dark</span>
+    </button>
+
+    <!-- Share Button -->
+    <button class="share-button" onclick="openShareModal()" aria-label="Share portfolio">
+        📤
+    </button>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-modal-content">
+            <button class="close-modal" onclick="closeShareModal()" aria-label="Close modal">&times;</button>
+            <h3>Share Portfolio</h3>
+            <div class="share-options">
+                <div class="share-option" onclick="shareOn('linkedin')">
+                    <span>💼</span>
+                    <div>
+                        <strong>Share on LinkedIn</strong>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">Share with your network</p>
+                    </div>
+                </div>
+                <div class="share-option" onclick="shareOn('twitter')">
+                    <span>🐦</span>
+                    <div>
+                        <strong>Share on Twitter</strong>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">Tweet about this portfolio</p>
+                    </div>
+                </div>
+                <div class="share-option" onclick="shareOn('email')">
+                    <span>📧</span>
+                    <div>
+                        <strong>Share via Email</strong>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin: 0;">Send to someone</p>
+                    </div>
+                </div>
+                <div class="share-option" onclick="copyLink()">
+                    <span>🔗</span>
+                    <div>
+                        <strong>Copy Link</strong>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin: 0;" id="copy-status">Click to copy URL</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="grid-overlay"></div>
+        <div class="data-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div class="container">
+        <header>
+            <div class="logo">RR</div>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#articles">Articles</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="about">
+            <div class="hero-badge">🚀 Available for Opportunities</div>
+            <h1>
+                Hi, I'm <span class="highlight">Radhika</span><br>
+                Data Engineer
+            </h1>
+            <p>
+                Databricks Certified Data Engineer (Associate & Professional) with 1.5+ years of hands-on experience 
+                architecting enterprise-scale data pipelines and lakehouse solutions. Expert in Azure ecosystem, 
+                PySpark optimization, and Delta Lake implementations, processing 10,000+ events per second with 99.9% accuracy.
+                Proven track record of reducing pipeline runtime by 40% through serverless compute migration and achieving 
+                SLA-compliant delivery for mission-critical BI workloads. Passionate about building scalable data infrastructure 
+                that drives business intelligence and real-time analytics.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch →</a>
+                <a href="https://github.com/radhika3131" target="_blank" class="btn btn-secondary">💻 GitHub</a>
+                <a href="https://www.linkedin.com/in/radhika-ramsen2002/" target="_blank" class="btn btn-secondary">💼 LinkedIn</a>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">1.5+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2</div>
+                <div class="stat-label">Databricks Certifications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Events/Sec Processed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">40%</div>
+                <div class="stat-label">Pipeline Optimization</div>
+            </div>
+        </div>
+
+        <!-- Experience Section -->
+        <section class="section fade-in-section" id="experience">
+            <h2 class="section-title">Experience</h2>
+            <div class="experience-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="experience-card tilt-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="experience-title">Data Engineer</h3>
+                                <div class="experience-company">LTIMindTree</div>
+                            </div>
+                            <div class="experience-date">Feb 2025 – Present</div>
+                        </div>
+                        <ul>
+                            <li>Designed end-to-end ETL pipelines in Azure Data Factory orchestrating Databricks PySpark, Python, and SQL to ingest and transform data from 10+ source systems, handling high-volume event data (10K+ events/sec)</li>
+                            <li>Migrated and optimized Databricks PySpark workloads from job clusters to serverless compute, achieving 30–40% reduction in pipeline runtime</li>
+                            <li>Modernized the data storage layer by implementing a Delta Lake + Parquet architecture on ADLS, enabling ACID compliance, schema evolution, and time travel capabilities</li>
+                            <li>Built and parameterized ADF pipelines to trigger downstream loads into Azure Synapse Analytics and SQL Server, supporting enterprise reporting with SLA-compliant delivery</li>
+                            <li>Executed comprehensive SQL-based data validation ensuring 99.9% data accuracy across staging and production environments</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="experience-card tilt-card">
+                        <div class="experience-header">
+                            <div>
+                                <h3 class="experience-title">Research Trainee</h3>
+                                <div class="experience-company">DIT University</div>
+                            </div>
+                            <div class="experience-date">Dec 2023 – May 2024</div>
+                        </div>
+                        <ul>
+                            <li>Led a 4-member team to develop a disease detection web application, reducing project delivery time by 20%</li>
+                            <li>Designed and trained ML models for brain tumor, Alzheimer's, and pneumonia detection, improving model accuracy by 30% and reducing false positives by 25%</li>
+                            <li>Integrated AI models into a Flask-based web application to enable real-time disease prediction for medical professionals</li>
+                            <li>Collaborated with cross-functional stakeholders to align AI solutions with clinical relevance and deployment constraints</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section fade-in-section" id="skills">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Cloud & Data Platform</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Azure Data Factory</span>
+                        <span class="skill-tag">Azure Databricks</span>
+                        <span class="skill-tag">ADLS</span>
+                        <span class="skill-tag">Azure Synapse</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Big Data & Processing</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Apache Spark</span>
+                        <span class="skill-tag">PySpark</span>
+                        <span class="skill-tag">Delta Lake</span>
+                        <span class="skill-tag">Hadoop</span>
+                        <span class="skill-tag">Hive</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Java</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SQL Server</span>
+                        <span class="skill-tag">DBMS</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>ML & Libraries</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">Keras</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">NumPy</span>
+                        <span class="skill-tag">OpenCV</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>DSA & Problem Solving</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Data Structures</span>
+                        <span class="skill-tag">Algorithms</span>
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Optimization</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Concepts & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Data Modeling</span>
+                        <span class="skill-tag">ETL Design</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="section fade-in-section">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <h3>Databricks Certified Data Engineer Professional</h3>
+                    <p class="cert-validity">Valid: Nov 2025 – Nov 2027</p>
+                </div>
+                <div class="cert-card">
+                    <h3>Databricks Certified Data Engineer Associate</h3>
+                    <p class="cert-validity">Valid: Oct 2025 – Oct 2027</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section fade-in-section" id="projects">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card tilt-card">
+                    <div class="project-icon">👁️</div>
+                    <h3>Vision Stream</h3>
+                    <p>Real-time sign language detection system using TensorFlow with 95% accuracy on live video streams, enabling seamless communication accessibility.</p>
+                    <div class="tech-stack">
+                        <span class="tech-item">Python</span>
+                        <span class="tech-item">TensorFlow</span>
+                        <span class="tech-item">OpenCV</span>
+                        <span class="tech-item">NumPy</span>
+                        <span class="tech-item">Detection API</span>
+                    </div>
+                </div>
+
+                <div class="project-card tilt-card">
+                    <div class="project-icon">🚗</div>
+                    <h3>Driver Drowsiness Detection</h3>
+                    <p>AI-driven alert system using CNN with transfer learning, achieving 94% training accuracy and 92% validation accuracy for enhanced road safety.</p>
+                    <div class="tech-stack">
+                        <span class="tech-item">Python</span>
+                        <span class="tech-item">TensorFlow</span>
+                        <span class="tech-item">Keras</span>
+                        <span class="tech-item">CNN</span>
+                        <span class="tech-item">Transfer Learning</span>
+                    </div>
+                </div>
+
+                <div class="project-card tilt-card">
+                    <div class="project-icon">🧠</div>
+                    <h3>Disease Detection Platform</h3>
+                    <p>Flask-based web application with integrated ML models for brain tumor, Alzheimer's, and pneumonia detection, improving diagnostic accuracy by 30%.</p>
+                    <div class="tech-stack">
+                        <span class="tech-item">Flask</span>
+                        <span class="tech-item">Machine Learning</span>
+                        <span class="tech-item">Python</span>
+                        <span class="tech-item">Medical AI</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Articles Section -->
+        <section class="section fade-in-section" id="articles">
+            <h2 class="section-title">Technical Articles</h2>
+            
+            <!-- Search Bar -->
+            <div class="article-search">
+                <input type="text" id="articleSearch" placeholder="Search articles..." aria-label="Search articles" onkeyup="filterArticles()">
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="article-filter">
+                <button class="filter-btn active" data-filter="all" onclick="filterByTag('all')">All Articles</button>
+                <button class="filter-btn" data-filter="nlp" onclick="filterByTag('nlp')">NLP</button>
+                <button class="filter-btn" data-filter="transformers" onclick="filterByTag('transformers')">Transformers</button>
+                <button class="filter-btn" data-filter="computer-vision" onclick="filterByTag('computer-vision')">Computer Vision</button>
+                <button class="filter-btn" data-filter="healthcare" onclick="filterByTag('healthcare')">Healthcare AI</button>
+            </div>
+
+            <div class="articles-grid" id="articlesGrid">
+                <a href="https://medium.com/@radhikaramsen3131/chapter-7-handling-multiple-sequences-03724c9fbee3" target="_blank" class="article-card" data-tags="nlp transformers">
+                    <img src="https://miro.medium.com/v2/resize:fill:320:214/1*Y8qL8tPIn1-RQDnivZUx0g.jpeg" alt="Chapter 7: Handling Multiple Sequences" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">Oct 2, 2024</div>
+                        <h3>Chapter 7: Handling Multiple Sequences</h3>
+                        <p>In the previous section, we explored a straightforward use case: performing inference on a single short sequence. However, this raises questions about handling multiple sequences efficiently.</p>
+                        <span class="article-tag">NLP</span>
+                        <span class="article-tag">Transformers</span>
+                    </div>
+                </a>
+
+                <a href="https://medium.com/@radhikaramsen3131/chapter-6-tokenizers-2c0318caecfa" target="_blank" class="article-card" data-tags="nlp tokenization">
+                    <img src="https://miro.medium.com/v2/resize:fill:320:214/1*Rs6fzMD_9AFzSfNUguPlDA.jpeg" alt="Chapter 6: Tokenizers" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">Sep 14, 2024</div>
+                        <h3>Chapter 6: Tokenizers</h3>
+                        <p>Tokenizers are essential tools in Natural Language Processing (NLP). Their main job is to convert text into a format that can be processed by machine learning models.</p>
+                        <span class="article-tag">NLP</span>
+                        <span class="article-tag">Tokenization</span>
+                    </div>
+                </a>
+
+                <a href="https://medium.com/@radhikaramsen3131/chapter-5-creating-and-using-transformer-models-17233ecaa130" target="_blank" class="article-card" data-tags="transformers tensorflow">
+                    <img src="https://miro.medium.com/v2/resize:fill:320:214/1*F-jhvfky439uhnrOU2DaZg.jpeg" alt="Chapter 5: Creating and Using Transformer Models" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">Aug 20, 2024</div>
+                        <h3>Chapter 5: Creating and Using Transformer Models</h3>
+                        <p>In this chapter, we'll examine how to create and use Transformer models using the TFAutoModel class. This class is extremely useful when working with pre-trained models.</p>
+                        <span class="article-tag">Transformers</span>
+                        <span class="article-tag">TensorFlow</span>
+                    </div>
+                </a>
+
+                <a href="https://medium.com/@radhikaramsen3131/chapter-4-behind-the-pipeline-d51ef7eb97e3" target="_blank" class="article-card" data-tags="deep-learning nlp">
+                    <img src="https://miro.medium.com/v2/resize:fill:320:214/1*oh84gaV06KIUjmY-ksmkUg.png" alt="Chapter 4: Behind The Pipeline" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">Jul 31, 2024</div>
+                        <h3>Chapter 4: Behind The Pipeline</h3>
+                        <p>In the previous chapters, we explored the complexity and power of Transformer models, which often consist of millions or even billions of parameters.</p>
+                        <span class="article-tag">Deep Learning</span>
+                        <span class="article-tag">NLP</span>
+                    </div>
+                </a>
+
+                <a href="https://medium.com/@radhikaramsen3131/chapter-3-understanding-encoder-and-decoder-models-152cf28db903" target="_blank" class="article-card" data-tags="architecture transformers">
+                    <img src="https://miro.medium.com/v2/resize:fill:320:214/1*67tRpSInE1SQ9QZtrQ7qgw.jpeg" alt="Chapter 3: Understanding Encoder and Decoder Models" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">Jul 13, 2024</div>
+                        <h3>Chapter 3: Understanding Encoder and Decoder Models</h3>
+                        <p>This chapter will dive deeper into the transformer architecture: the encoder and decoder models. Understanding these components is crucial for working with modern NLP systems.</p>
+                        <span class="article-tag">Architecture</span>
+                        <span class="article-tag">Transformers</span>
+                    </div>
+                </a>
+
+                <a href="https://medium.com/@radhikaramsen3131/chapter-2-how-do-transformers-work-c2ee46ae4ef6" target="_blank" class="article-card" data-tags="transformers machine-learning">
+                    <img src="https://miro.medium.com/v2/resize:fill:320:214/1*fj7NVZwn7TQqKbA8Dz4Gwg.png" alt="Chapter 2: How do Transformers work?" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">Jul 6, 2024</div>
+                        <h3>Chapter 2: How do Transformers work?</h3>
+                        <p>Welcome back to "NLP Exploration: Chapter by Chapter with Me!" In Chapter 1, we introduced the basics of NLP and explored some practical use cases.</p>
+                        <span class="article-tag">Transformers</span>
+                        <span class="article-tag">Machine Learning</span>
+                    </div>
+                </a>
+
+                <a href="https://medium.com/@radhikaramsen3131/chapter-1-introduction-to-nlp-and-transformers-what-can-they-do-1bec82c0031f" target="_blank" class="article-card" data-tags="nlp introduction">
+                    <img src="https://miro.medium.com/v2/resize:fill:320:214/1*s4vrs7L2kCsw49HOTeoWpg.jpeg" alt="Chapter 1: Introduction to NLP And Transformers" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">Jul 2, 2024</div>
+                        <h3>Chapter 1: Introduction to NLP And Transformers, what can they do?</h3>
+                        <p>Welcome to "NLP Exploration: Chapter by Chapter with Me," a series dedicated to unraveling the power of Transformer models in Natural Language Processing.</p>
+                        <span class="article-tag">NLP</span>
+                        <span class="article-tag">Introduction</span>
+                    </div>
+                </a>
+
+                <a href="https://medium.com/@radhikaramsen3131/diabetes-prediction-using-keras-94f4c98e8c83" target="_blank" class="article-card" data-tags="keras healthcare">
+                    <img src="https://miro.medium.com/v2/resize:fill:320:214/1*kl6pCVOQWEKmO7qQ2M3TwA.jpeg" alt="Diabetes Prediction Using Keras" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">Jan 22, 2024</div>
+                        <h3>Diabetes Prediction Using Keras</h3>
+                        <p>In this project, we will predict diabetes with a neural network model using the Python Keras library. We'll load and analyze the data using Pandas and Matplotlib.</p>
+                        <span class="article-tag">Keras</span>
+                        <span class="article-tag">Healthcare AI</span>
+                    </div>
+                </a>
+
+                <a href="https://medium.com/@radhikaramsen3131/build-an-object-detection-webapp-with-yolov8-and-streamlit-29dd2d09be26" target="_blank" class="article-card" data-tags="computer-vision yolov8">
+                    <img src="https://miro.medium.com/v2/resize:fill:320:214/1*4v6jn0hU9J6zjsnA9imT-g.png" alt="Build an Object Detection WebApp with YOLOv8 and Streamlit" class="article-image">
+                    <div class="article-content">
+                        <div class="article-date">Jan 16, 2024</div>
+                        <h3>Build an Object Detection WebApp with YOLOv8 and Streamlit</h3>
+                        <p>Object detection models are neural networks capable of locating and classifying objects in an image. In this project, we'll use YOLOv8 (You Only Look Once) and Streamlit.</p>
+                        <span class="article-tag">Computer Vision</span>
+                        <span class="article-tag">YOLOv8</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="view-all-articles">
+                <a href="https://medium.com/@radhikaramsen3131" target="_blank">
+                    View All Articles on Medium →
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section fade-in-section" id="contact">
+            <h2>Let's Connect</h2>
+            <p>Have a project in mind or want to discuss data engineering opportunities? I'd love to hear from you!</p>
+            
+            <!-- Contact Form with FormSubmit -->
+            <form class="contact-form" action="https://formsubmit.co/radhikaramsen2002@gmail.com" method="POST">
+                <!-- FormSubmit Configuration -->
+                <input type="hidden" name="_subject" value="New message from Portfolio!">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" style="display:none">
+                
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required aria-required="true" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="email">Your Email *</label>
+                    <input type="email" id="email" name="email" required aria-required="true" placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <input type="text" id="subject" name="subject" required aria-required="true" placeholder="Job Opportunity / Collaboration">
+                </div>
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required aria-required="true" placeholder="Tell me about your project or opportunity..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">Send Message 📨</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 30px; color: var(--text-secondary); font-size: 14px;">
+                or reach out directly via
+            </div>
+
+            <div class="contact-links">
+                <a href="mailto:radhikaramsen2002@gmail.com" class="contact-link" aria-label="Email Radhika">
+                    📧 Email
+                </a>
+                <a href="https://github.com/radhika3131" target="_blank" class="contact-link" aria-label="GitHub profile">
+                    💻 GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/radhika-ramsen2002/" target="_blank" class="contact-link" aria-label="LinkedIn profile">
+                    💼 LinkedIn
+                </a>
+                <a href="https://medium.com/@radhikaramsen3131" target="_blank" class="contact-link" aria-label="Medium blog">
+                    ✍️ Medium
+                </a>
+                <a href="tel:+917409155053" class="contact-link" aria-label="Phone number">
+                    📱 +91-7409155053
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 Radhika Ramsen. Built with passion for data engineering.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animation observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Dynamic particle animation
+        const particles = document.querySelectorAll('.particle');
+        particles.forEach(particle => {
+            const randomDelay = Math.random() * 5;
+            particle.style.animationDelay = `${randomDelay}s`;
+        });
+
+        // Theme Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            if (newTheme === 'light') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark';
+            }
+        }
+
+        // Load saved theme
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            const html = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+            const themeText = document.getElementById('theme-text');
+            
+            html.setAttribute('data-theme', savedTheme);
+            
+            if (savedTheme === 'light') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light';
+            }
+        });
+
+        // Share Modal Functions
+        function openShareModal() {
+            document.getElementById('shareModal').classList.add('active');
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('active');
+        }
+
+        function shareOn(platform) {
+            const url = window.location.href;
+            const title = 'Radhika Ramsen - Data Engineer Portfolio';
+            const text = 'Check out my portfolio showcasing data engineering projects and technical articles!';
+            
+            let shareUrl;
+            
+            switch(platform) {
+                case 'linkedin':
+                    shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+                    break;
+                case 'twitter':
+                    shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+                    break;
+                case 'email':
+                    shareUrl = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(text + ' ' + url)}`;
+                    break;
+            }
+            
+            if (shareUrl) {
+                window.open(shareUrl, '_blank');
+                closeShareModal();
+            }
+        }
+
+        function copyLink() {
+            const url = window.location.href;
+            const copyStatus = document.getElementById('copy-status');
+            
+            navigator.clipboard.writeText(url).then(() => {
+                copyStatus.textContent = '✓ Link copied!';
+                copyStatus.style.color = 'var(--secondary)';
+                
+                setTimeout(() => {
+                    copyStatus.textContent = 'Click to copy URL';
+                    copyStatus.style.color = 'var(--text-secondary)';
+                }, 2000);
+            }).catch(err => {
+                copyStatus.textContent = '✗ Failed to copy';
+                copyStatus.style.color = 'var(--accent)';
+            });
+        }
+
+        // Close modal on outside click
+        document.getElementById('shareModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeShareModal();
+            }
+        });
+
+        // Article Filter Functions
+        function filterByTag(tag) {
+            const articles = document.querySelectorAll('.article-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter articles
+            articles.forEach(article => {
+                if (tag === 'all') {
+                    article.style.display = 'block';
+                } else {
+                    const tags = article.getAttribute('data-tags');
+                    if (tags && tags.includes(tag)) {
+                        article.style.display = 'block';
+                    } else {
+                        article.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        // Article Search Function
+        function filterArticles() {
+            const searchTerm = document.getElementById('articleSearch').value.toLowerCase();
+            const articles = document.querySelectorAll('.article-card');
+            
+            articles.forEach(article => {
+                const title = article.querySelector('h3').textContent.toLowerCase();
+                const description = article.querySelector('p').textContent.toLowerCase();
+                const tags = article.getAttribute('data-tags').toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm) || tags.includes(searchTerm)) {
+                    article.style.display = 'block';
+                } else {
+                    article.style.display = 'none';
+                }
+            });
+            
+            // Reset filter buttons when searching
+            if (searchTerm) {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            }
+        }
+
+        // Contact Form Handling
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('contactForm');
+            const submitButton = form.querySelector('.form-submit');
+            const formMessage = document.getElementById('formMessage');
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Disable submit button
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
+            
+            // Create mailto link with form data
+            const mailtoLink = `mailto:radhikaramsen2002@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+                `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+            )}`;
+            
+            // Open email client
+            window.location.href = mailtoLink;
+            
+            // Show success message
+            setTimeout(() => {
+                formMessage.textContent = 'Your email client has been opened. Please send the email to complete your message!';
+                formMessage.className = 'form-message success';
+                formMessage.style.display = 'block';
+                
+                // Reset form
+                form.reset();
+                
+                // Re-enable button
+                submitButton.disabled = false;
+                submitButton.textContent = 'Send Message 📨';
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            }, 500);
+        }
+
+        // Keyboard Navigation Enhancement
+        document.addEventListener('keydown', (e) => {
+            // Close modal on Escape key
+            if (e.key === 'Escape') {
+                closeShareModal();
+            }
+        });
+
+        // Resume Download Handler
+        function handleResumeDownload(event) {
+            // For now, this opens email to request resume
+            // You can replace this with a Google Drive link or host the PDF
+            const userWantsEmail = confirm('Resume will be sent via email. Click OK to compose an email request, or Cancel to view on LinkedIn.');
+            
+            if (userWantsEmail) {
+                event.preventDefault();
+                window.location.href = 'mailto:radhikaramsen2002@gmail.com?subject=Resume Request&body=Hi Radhika, I would like to view your resume.';
+            } else {
+                event.preventDefault();
+                window.open('https://www.linkedin.com/in/radhika-ramsen2002/', '_blank');
+            }
+        }
+
+        // Download Resume Function
+        function downloadResume() {
+            // Embedded PDF as base64 data URI
+            const pdfData = 'data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNyAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS9yYWRoaWthMzEzMSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxMjkuNDA4IDczNSAxNTcuNzM4NSA3NDYgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vbGlua2VkaW4uY29tL2luL3JhZGhpa2EtcmFtc2VuMjAwMikKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAxNjkuNTcwNSA3MzUgMjA0LjUyMjUgNzQ2IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL21lZGl1bS5jb20vQHJhZGhpa2FyYW1zZW4zMTMxKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDIxNi4zNTQ1IDczNSAyNDguNDY3NSA3NDYgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKOCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9jcmVkZW50aWFscy5kYXRhYnJpY2tzLmNvbS8zZjJhNWVmYy0yZjlkLTQzYzMtYmQ5MS1kMDUwOWRkYzAyMGEjYWNjLjBYTjZteUNoKQo+PiAvQm9yZGVyIFsgMCAwIDAgXSAvUmVjdCBbIDQ2NS40MTcgNzU2IDU3MiA3ODAgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vY3JlZGVudGlhbHMuZGF0YWJyaWNrcy5jb20vNTYxNWE2ZmEtODg2ZS00MzQzLTk1NTUtNTM0MjRhY2EyYjI2I2FjYy5NaUhUdjUxMCkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA0NTcuMTEgNzI4IDU3MiA3NTIgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2NyZWRlbnRpYWxzLmRhdGFicmlja3MuY29tLzNmMmE1ZWZjLTJmOWQtNDNjMy1iZDkxLWQwNTA5ZGRjMDIwYSNhY2MuMFhONm15Q2gpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgNjIgMjM5IDIzMi4wNTk1IDI1MSBdIC9TdWJ0eXBlIC9MaW5rIC9UeXBlIC9Bbm5vdAo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vY3JlZGVudGlhbHMuZGF0YWJyaWNrcy5jb20vNTYxNWE2ZmEtODg2ZS00MzQzLTk1NTUtNTM0MjRhY2EyYjI2I2FjYy5NaUhUdjUxMCkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyA2MiAyMjcgMjQxLjk3OSAyMzkgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9Bbm5vdHMgWyA0IDAgUiA1IDAgUiA2IDAgUiA4IDAgUiA5IDAgUiAxMCAwIFIgMTEgMCBSIF0gL0NvbnRlbnRzIDE2IDAgUiAvTWVkaWFCb3ggWyAwIDAgNjEyIDc5MiBdIC9QYXJlbnQgMTUgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIAogIC9UcmFucyA8PAoKPj4gL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjEzIDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMTUgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iagoxNCAwIG9iago8PAovQXV0aG9yIChhbm9ueW1vdXMpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjAyMTAwOTI2NDMrMDAnMDAnKSAvQ3JlYXRvciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gd3d3LnJlcG9ydGxhYi5jb20pIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MDIxMDA5MjY0MyswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gd3d3LnJlcG9ydGxhYi5jb20pIAogIC9TdWJqZWN0ICh1bnNwZWNpZmllZCkgL1RpdGxlICh1bnRpdGxlZCkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iagoxNSAwIG9iago8PAovQ291bnQgMSAvS2lkcyBbIDEyIDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTYgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggNzI1NQo+PgpzdHJlYW0KR2F1YVg7MDFlVk5kZ2EraTYucGROTkojNDZxTVliTzZvTk9aIkxeWkJCdV44P0s/IWBYYy1IS1BJYG5zbEAvWDMiQSNRSXA3c2U8PiZVRWEkckkjQCVqMWpNQTRtTlBKKCI+ckExIzdMQ1twRkguQVJVLlQ3b3Q1NnNRQEJlKkZcPGBqLjlyNnFYQVc4RHJCLShKOVBgRy07J01QOiszSVBEalMxPTVyZzlwKidcLyF1NzRcY1A4LE5SQDtuNiMmK3IzXkNGUGRKJ19qRDpkU2txNVw2J2QibFFxJT8nQUIkLjRAKGZxXUNrb0lRQDt1ODozUDJcMm8nPF10IiZJPmxURmBcKVdRSUMuRyJuZ2wzUzlaVFFWWmIjT2InMEhzSWhBX2QkaSYiVkI7OjxIIVM6Pj1PN1hmP2oiYE8/IlptdEwtaXAwRWE/OTNGWU9YRilDZlBmX00sPSFEO0VqJS1HMjBodSZALlI5P1ViUEpiVXIzRXVnPUFwayJjKFtucFdMImpKcnM6Q21vNDZhVUxzZGdhOV1wUXFWNCshYD5CZDoxLFlGP1VZJ1ZIaFVzZ1NDPnVdOiEzST9YYWgrTCNiNnRZQD43YTFRayQyW2YxI1BzKF5KaG5VPUIpIiMlT2xuXzojJWtsSHJAPVlQblpTSEIhYyZoYi5sIylSSTg8KmM1XDJXVDtKSm0hOGtpJktHW04nTTtoZDkiRVhEdElUXiRiYVBKK1JrUzk5UCpzNT5kZCEjbE5sOVZrPj5gaC89M08ubVdFPUgtZ1w8RTpmNGImc2B1M0lYZXROZk03O2pSY0UzRiQxKyRQVD1aKE9kSDdcKGAqaXMuRSRtXj5aYVxiSFB0Y0QpUV9wYiRANVBiUVtCZz9HMydtI1FjK1RXRFpDIVoyUVZLRzFRZ2BcOmJacihnNU5KKSlSXDZOS0Ilc1BgJVtsTjtPME5yLj46ZnVQQkMiT1F0aVRkKS8sQiszZ2hpX0wsQHUrO1hmYzdKaT4lSyM2TDgyYEJeOzcmUzRDOWNzdVxuY1g3JnJob1ciJ3A6XDdMJEJlb0ckJWRGIWZTZ1lMVD81cSdFU1kiYmJCdThnOWtFKD9MNytRJ1NCNCIwZGptKj9DSEpOSUFaVVBYNmZCZC5aIVBHO0lERGpqZ2JdKmBnW3FscGxnciZfYHM7TzNeN0tdaWA2InU8KU1XLS1RXSgtS0ciSll0ai0qSDwkOz9YLWRkMHNScTQ/aXNmVEdWJV01NmNzOlpCOSYhQzc3dWkkWUBbVVUnJkxSPmBEIVlBdEgkaTMuLEc7XU5GbTIyIk10USZCMEVtTlBkUFk9R2x0OydcZiJTVGlRcSYyPE0iNE5gU1BnKEtkIltZPU1zJUFKRTUjdSw1KDMqaCtRS2I7UmpBQCEqZ0xPZ2kyMS8nTzUtLFZjc1VhanRCYHM4P0hac3Q6KFRocUs9MEtBRFkwbThNMCl1W14hbUBmJjhCJUVYdSklTU81JSMlcj9LKFNWQ1hPP1ZXJ15iXEtgX2QqZlNhRHQ3JT9FQmRhTUtPX0wpSEFvXj8mNTFFXFw9NlhTPClOKTIwUkhdclEyUTNhLzRscilePEpYVi1YTCg7KDMrbjFmWURjWDtVWjc0VjJWL1FzSGBqaUVeI0FLUkJSIjcsUSZVRDsjQHMpPj9mKGlUKDhZZScyNWNkYWAhPyFCNSFNY1xdL2YmTGBCXjpQSkAvI0w+Ri5QYUYmTVphV0MxT3JJIihWQ2suZj5pcnFnVS5BbjtPLjhMK1YyRSgkQ1JjMldgUjR1SVFdI0txSnBtYElqdDg4Mkg2ZjlBK2EzPFphK0pDOE4vNzEsSEQ4UVVCcURKcyE9aVhlc0VZbG1WMUw5K2wrYjhJWCQnX0ZgbUU6clImMGNxWCo7JWtpO10lSFswM0BvXlYqLT5hZyZaXFZAc0hiVkJLbT09OURKYDc1cSgtTlhOYTFHPzpaO0E8NiQ7ZUNfblIrVmM2PUoqUVY2XEMiXEMmRTVHLEpNYGUzcnNbLSs8SVBnKyU1aitnbS44SzM6J2dHckB0TVBcbldVWFw2N0QtWnUwZGNbIyZcN1crWWRxODY1LFBsSzxSWTwvOEFlQ2FxLy5sMTk0LTInQENRWTtiUjBsRTQ+JFBwbE9PPyttMGBNZS02KWRCY2s0aSpwSThpT0ouaHAjaW9UTUgwPTZtSkNFSF4wQCFVVD4lNS45cmkjKCw/XVBfVTJJcnRUP29hQ0d1bWBWPzJuamQ3VTpHcl5PM1BbUWkzN0hobyMmYz1kNzVfJDhMPj1PQzNfSGlwJ242I0JtbVEtZytQQy5XXHQpQGFVTyswK2QxbD5zQ2MiVnEiVyRbWVdhRkk9JDFKXEVnY2dtRzMwIyE6ZjVdR1NoNEhDXzJOOkVac1QkPHU+QlFLNl5TS1BNbmQ+NGVpTWBDPlFkRzVmVkVZczNjI05GRWgrXjheIiZRZFdgU09AKWdFW2w0NVVSMk4uRU5rYSJBNltxYkJ0XjIlQGhibltSdEZALE5hNG9PaW1kdVMuPm11TDhSU2ptRWtpJiQ9YlNpMm5lRSNRT3FAMFcvaU5nOC4kP2NNdVYmOEA/ci4vQWw6Iks3T0locVVKQUFzX0gxMy8ua0ZMdXVrUyFERFBHbGEpTVxTUjInQCc7XUgoU0o1OTRyXFRxJmpHYFFnPyQucTFxM05jZV8kO20mO1hmMywpLydJNj05RVYmPyUkZS9uYkk6N0A8SVptajR1JloxPiRTPVZSI2UmIV86ZDklaT0lRnIqc0FDTGYkcyYiT1ROOldXbmooRytPXVEiJVMrS3BnXDxxWzU5KzptWWFMPVUyR01lVDAsN1k7KHAzTStMckxWR1EhSWVrMydIRzVRPSU9UGlQKUtAJiVgJV9vNyZVLzgkWUYrZ05ZVG5eRzQySixPcWkkcFA2UGpPPGtOOig5YmtFaiZsZFBfdFpfcUEsImkicnNIXGMzKCpfJCxNX01yNFRdU1BAYitcNj0nY1MkcnFkYW9oRUQmRSFbdVJqb0pyVUI1O0w/Zlw2T2ZoUipAX0BZcDZESCE+PS5wM1IkLkE6OjtjWGZLOENrbjhTKThqXzNFWEomZyosOigraipoVls2VmQwcU1KWDw6WCQsMjtSa1poJ1liOCxoOm1GSWs0XW9rTjlYYzUhRkMiOV1ETDVTLEcoXjtaWkghPFM2bixPPTpYQVdQb19MLG0wJVNGVj9lI2A9MT5hRz9nL3V1cmAyJ0RyWzlZMU5gYy0lJWY/XUwvbTorNHJLLSdVKGdjV2E3REA1UGNRVDlWKm9AI2dwMF8jKzByM2xRTnRPQTEtVTU0Iz1qcVZbQEU+NzhSSlBxM1ZKaD1WUEA0V0Q+WCopI10sLUJMKzpkRTAhdGZSdC1Na2otdS0wXEVjMGc0SzMnalw0JiFYJzk4NlRSLTpYUT8rSWVOWjwuKT89KT1cR1RfYiZTQkk9NTlwPz9WWSFUWlpXZSIiJ2dHPUJham9oYj86dS0+PElXWGVUJiJzVyNMPF5pYEM4Y2ZLa15WR2M4UFYvIWtvXEdkTTRrTGRnL2lKdTQyPDZWZ3F0J3JAUzJqTSpgbVBEVTA0RWFII05mK2FzJ0JhaU5PX0sqTUUjPEV0TitrKlRIdThRTWlhWjcyXlRpLiYsXTFCaSVQTzkuNUU3MyVmZVNESylST2MoIi5bOjo1M1YmaFBpJjJFakdWSytVRlRwRWMsPjQwLWVPKjVzdTFyQlFjb0VjcyRgQ1hLbk9ITFw1NzhoREwhWGpnVD8tZS8+TTIsMEBpN0pWSTVaO1lzQmpYW2t0WT4hN3NhYyM1ITxtPk0pV1tvaXE1VEgxWUQ6PFRKQlVaZlYjSlohQCkidT85XkklbSZjPSlsMzhkYTYwT2VOTUEiOS9pYXEzYiRwciEkU1YsQyVhbTNJPkszYTdKdC1fTWNmZTttcmZ0Kj4lbllMYCdgVT5GVkYzKWNdbC04blIjM1hLUyNZOEY+YzNNTWxPMUs+Y1MyRDpMcSxgaHVXUmJyVVs8OCdSWk0nbkcla0IuPk5fayV0OV1ELVs/TSpGTWQjMikvUVI3PjdyRzxtYjw/RGpBUVIwNFZcRDVGMmgoX1J0TE0jUEsxPkFeYFRNWzckT3VPc09RRVRrQkpUXEcvM0pGODRNRiRMPG9cSSN1OERnKzokMkEnNiI9UCVBXUo0bD1MKWE6bSRrJThzVTxdISxqI0xbcTxbK0Y3Ml5jTEArbG1EYjk7XHRISV1JJ2hlOmdEVT5ePi8oRjozaUQpbUVTISYvOWg0LXJLIzZaa19wP05XSmxhanQvb2JDJVJJXjFVZGQxaC9MKVJSUGpAV3Fhb2IsLHVSQk8zQj4qTGZvWD81ZT9POWQibEBqKSM+Q1NyKytnLyYzaTUhQW8sclJpb0NDXThYJ0lYXF10RylTPGBbcHVmRD5fJ2JJZ0crUColKCUmOD1QXVssWzA0JDssIj9dUW8jJ0xiPj5FLl1HInFiXGo4PkMvMlxdIzdfNi4wKVpeJ0ZtW05AOzkqKyskaitCaldUVCQ2Mm04Pk4oI1RNdVVRTClRMzRWQzQqXEFGcHVWUDxEXFphJTtOODpCRXVnOyRLJWsoTG9JciMhYiVtOmRsZlItXkg2JkRJPVdaYGMjIj84MWcvUT0+cWw6J2QmRl5JQGtTMi5sKUZIRWklN1hNRj5JUSklI3VWUmpNV3BxQmo5ZG1VO1tSLklgPzctVG4qKCZmPXJsWFhabmkpXCRCTiJPUlJQK19GTSo4M3JiM0IlSWJgbUlbVlpiOkghczo9cG4qaC4iQUMnS00uM0Z1LGwqMC91aFs7bzM0VyIkRHBvXC4xSzhIdScvITkmZm4qaTE2Xiw7I3RUMzUxOiFbOnUmSDVoVmo9MWdRUjs3KzxCPEYqOS1AdFo/UVVDL0RxdVk/bzQqMEE9RUZZam1sZzVhXi0pZ2ExVWdYOilqYVM0UWBiQj0vZ0E1JS9cLl1WIzJSaFxJUjk7cDJncDs4VCNBWjVVQiMxOFljUGxqPGRiaDRAI2ktQVZlZjROKGpqcE9IWSM3T00odWhFaiJtQyg1ISM6WzpaVDJgLkk+SSFdYz5QQTFuRVkqZmtKK09FOUdBYTFmZmYiXSQsLXFuIV5pVGhWR29wJEZCOyF0SEFrZXAoLltDQEgpKFYzWmNPVFleKmU4LSJmTkI+MD9NSnEmc0FaKUo9LGJhcEBGZ2ohZzglPkNyX0E3ZERrNEUxTi84bEc6JlRecGAhRzlTI2BCK05lVFE2a1paT0NoZiNrVC5bUFByOC90VV9EPExvNVxqVltfdD5eTkFDVyhCYjBATSMzSyNLQTI/P1JfMFNdIlNsdXQ0Vj9wNm09PmlaLzcoakYqUFdRKm9MPF9CSD1LU0FnKEEmZUVaby0kWy1iM2ZTXzZEMT9vR1ckcVc7XyUzZ0VoS2pcOitdcWhZI19CQEAyJEMuQVFxSXE4az4pOGpWNWhOJVtrQURXMUU6WylMVzFgNVZyPycjWGNkWG9sUC1dLV9YayJTPzVjNzpPNSpOamQiaV9RZzVzaDIvQzNpUSZCPEpoPG8rYVU7SWJiSWhpKUxQX0cySj11QkdOSDRQUyktXy86V2QqNWVOTFtqTStDJSdAM0JjSmNvcUUiI2Y4R0A2LjpBaUwzZixVLiUkXT5EayZHS1xmc0opI2lzRG9ZKFBBMDMmVC9FQzstSmJeXlFkM01ScjhdYypgI1djKG9TVnRpc04yMl5fSTQyPEYiPl5fVVZUJz1mZ1RJNzNRIT8oVyteOjVlb10oIjZxWUc9Z0JCbzVIckxcTUUkZkJfYExgSC9dJ0tWNlQ5J1JAPGgsOD5wYDpiI0pcSVVHJDNbJl9bRWVfVGQjS2EiTnNDQ20wV28qK11EJU5dTjA4bCRhYDV1LmRidThSWU44OG5pKVohUXAjalghOmYmKichPGFFYllBVixWa1hWK1ZVKClLQFcjUXNUI1BmbiZeIyxTSyU5SGo1bCZlVVwkQlMtMTEvJTAqUFgoQio3WjI8SFNiYi40S2hqJCVianJQM05PdEI+SCRKaU00c1NRL0AoOVs/cDNVam9xRSIhZjhDdUYnRU1kUDhLT15SPi1KMTk3Z0ArZiJkKGVRcDIuZ0ZHNXMjOXFUITlWZ0k2RmoqJS9STW9ybXRIMGh1ZCNsSEdQL1dWLW01SlhlXVVaJGF1ME0jQERgUGJTTG46SDtzdS1qN2lnNjRjM2YjaVFJRT9fSi5BS2l0bUxuVjBHLmosTWlRLi43NzVQa0MrbGNMJkQpT3I0U1xKIVRpaiVcbzA5aUE7QyNoZzkmb19YKl9EZlUuU0EqPjprIUhtM1FnNmNRUURrR0QobWRmW1EoXVZTVE8iWyNYO2VGK1lULkgsVk5NQltwWDVpS2lxLmhKTmk5QkEvbVlSRj1eVTdWYStcSyZHY0dxI0VcQlJKUlIrakdEZzliQDpqXS9ycVgjM08xXEcjSFIkMD08JylJNVsjRGglcEI1aHVaaCRQI1Q/PjBWXjFVS1BMclEzQnMyVVNrMUk7UlBDNUBSXC5RbSduJy5TOU5WXSMpc2lhWT1wY1orOyFpPD5pQ0tLYm9KY0wicHFLcmYtTldsTWo0ZUgvPFkvSXA2bi5XTDdDMmo8cCtNX0FHc0UlWS9ZTWtrIWs9PnRBRHQ8LWMhOzlAKWtML04qUWQ0RGRYZ2AmPWRAWUoiS2tnWm48RjsyLnEyR10qUiNgYVI6Jk5xMlNtUFxSLlA6M2lsRmJeQSk4ajs2I3BMMl9BcG1nZDkhXTcvKUZBM0tQLElGUG81O3E4bFI0OGZiOVU5Z3U9MzZWUSRaKyI5SW5IYlVpZnMkdEA2dCZCTVMsIWEzTSNoYDY9SmAyXkA7OlEva0ZLPS4xJ2txbU1BWFNVc3NESEhES1dULk8wSVhBP3FbTid0YGJfNkNgcXEpZD1YNWE/Iig1JlpdJXIxJlQzQ2I7ZDlHIl8qP3I0S1EpczQrJSMrKW81QkhcbEMoRWRbMls7KUFhPWNYPkFSPlZaS240JSVGajpRaVdnQiFiXWAoK2NRaTNCWXQnJ0U5SjU8ZWA1VThVbEZvKEZgXmBLMCNrXj9OaFRJVzYtaWkoMDY8P3RfSXBBLDswYDkvXFxDLGRFSnRQZCFvKEQvUykpLWFsTThBM25HMkZCZWNPPlg6KXNTKj1cdGxWWjwvL3NfYFhtQC8rPjlocF51VF9MU1pOSVd1L2pjb0QzRSImTWhEWV9PKEFPYHVBRmskdC1zL3RWI0RJMzo9IUVwdCZvLSw8OlQtdCYlWyswUi5sMG90VyRDRkBOM2ZsRFBeYS0oVVhaXlIhO0RvISJAa0EnPWxRUmVBZVByYSwvM0wxRkhdbF9jVXNtaE9faCFjZV1PYFM2KkBDbWVDWG5hakojSktUKmwsYEchNlJTZjdTa1U7bGtWPzhRO2d1JjtqNXQ2RXRAVXIhKFJkQmtwWCUqbW1SdTRhaDg4Lj8zTllVYShyZy1qa011KFFPKmttTkJWOktBa1tOI0U4bXQyTigxRSJiLTo7R2NCSy1pZjZDVktvNWtPaj91YighNzRMbSI5LkwrWU9cMFkuS3QjOjlOSV9SOC9DTCs4VnV1OmdwPlFYIWhqIkIibFhAJywzQj5AdFtTIjhPWmVWJGxaS0oyTGk+cF0yRGZERmklJjszZlxWSSlOT1xtYWNsL3A5TWdSJyRfYmRzSSRwNDVSdUdVa1RVJUxxQ0FbQ09OSVRAZz5VU2gsXU5QTzxkYihQYzQxXisyUCcubWJxWiwqS01jZkhCdTdIZmApOlBKJzNvZFhoJmlpNT9lZ2oiWUpfVVNmK1tKYzEkWF1BMzE2M2c6OVk+bDxyZUVFVmInOihrNEw3dEYjVFdHP09IKlNnaG9tKVRuImxtX3RmZD46Mlc+cVpBTC1rRHVHTS4hMjIlTko8bjRMMTpbIyI8LDtiaFw0TG1naTBgRmRMS2hbbUY0amtyOSIyJitjZWFycT9uPCpQMU9NSiksN2w5MXRkSzdTL2M8Nlw3bFFFNWwnY0pzUUV0XCVaVURybVZMZiFnKF5vVkxddDRoSjA4XyZbaUxXUFdUXlZdX3RQMGY8UDlHTENDWFNEJkVyb3IsaT9fRSJZOW1LcnVlYmI3UksiMCpTUFFMTi4wQjRUI2NwZ09YSV1NNmNDPEotRGVQJWxeL0YjaydHXFBkInNrVUNya2opOyFxbSs4TElWMUpsJFMuLzM4U01aVGkpMCxARV9KNDExNzViVHIiWypZajNuTUZfOCQwR0VyWl4xYD5PMmVaYlE7PmRIR1hVLzRBYGZLJE1IMWU9UkdEJmosZ0lybTIyLj0nYC1ANkY2O2NndD5kYFtiJj9wXjJBa3RJJF1mOlxyR0VwWFRGUUpZKU5BcWUpX3MkKV9tOFhocSNCazEpO29CUVcpO2dAaDBvU1Q2amolcWlTT2JyTjVIMlhNLnBtUC46VXFdaFZdVytnaE9QWi8/KFpPaV5cdHU0S3VbMnAjTnBkZTJFXVdJaGdjKnNgZS9dMm9lLWkrNS5XOFpIMnBuanJnTTojUyw5c1JIaF0qI0lzRCQ5UDdWWCRhSTFpVXBAMidHLGtDTWdsaElrV1h1PSI8clFNR1hdW1c+cShSaDZEWU8oWlJiRSFiRUgkWGw6MnVIZl5Jbm02ZVwmPSUjU0U+aV9yTCRlcUdVWikjcjQ9WD82Ny9sJT8pXGlNJ1oiUyZHXz1XQG5PXV1SSSlMKmBmNkhgXCQ0ZUdwMD1nKVxTXTlSS0A7VCwsXiE6Jic9aUI+LkNTVEFIXEclSGsyc1A/aEtXYGpfamFgLUNfZS4hYjtKKScqI3JgTkoiZzx1Q3FnKUZnSydwLzlwOCM9RT9nNSJrYmtQIloyN1dnTS8xNGVSbmxNOiNhQUBfQCtSRl5ANVs5UDNILitANnFJXVlvcGknX11nTmBgMjghZGpNXVtcOztocmFAczE2NEVaXTw7PW42NilUaGtTSHNrL0AvXGk/JnMuaSpNIjUpU21iXzE2cHUkK2guV14oT005LnMjS2FgbUdYQW1AbGtRVTlKRzVKMkY4WiMjPyNIO2NkcFM+bnBQaTdPO1kjUHAmQ0RmQWQzWlJwXWMjWCFJLmo6a1V1MTFiR0ooUFlIITdycWpFKFMmMDUkbTQ0NUFkUCZCVC1wOi8/PjYzY1hKbS5WMyg9TldXQCVRSW1tbmBpM0lAWy1DYiMpQVFfJU8xMEFsWy07bzdJMiltbW1AKko6IU8nb25kbWE6Qz5ZWEY7Q3FmS3UlL1QlX3JNKS9uRkUuPEVxZCcwOUw8Ol1lYWF1P0paJjdlY2sxWFtzQjpXXllLRV9CJDwtP2ZaZHEoJlRnMG1pM24+P1hwTFBlPHRIMlI5cWQ4J2Zbb3QtLW9TME5LXkRzbjdVQz05Tj1aQDxGYGRqPG0vIi08Vm5PPCFhIjReUmE6L1k5JEtlMlcvOzFZczBKNlQ2IWdsMz1UOWdUInJsRU9pX3JsM1JtWVkzUXU2akNRaztXY2VFLl9iWU5vYklndUdLJj9MVmd0O1QvRFIucUtrMGFlLC5Ya09lckJDWUJbPVx+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDE3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA3MyAwMDAwMCBuIAowMDAwMDAwMTI0IDAwMDAwIG4gCjAwMDAwMDAyMzEgMDAwMDAgbiAKMDAwMDAwMDM0MyAwMDAwMCBuIAowMDAwMDAwNTE0IDAwMDAwIG4gCjAwMDAwMDA2OTggMDAwMDAgbiAKMDAwMDAwMDg3NyAwMDAwMCBuIAowMDAwMDAwOTYwIDAwMDAwIG4gCjAwMDAwMDExODAgMDAwMDAgbiAKMDAwMDAwMTM5OSAwMDAwMCBuIAowMDAwMDAxNjIwIDAwMDAwIG4gCjAwMDAwMDE4NDAgMDAwMDAgbiAKMDAwMDAwMjA5MiAwMDAwMCBuIAowMDAwMDAyMTYyIDAwMDAwIG4gCjAwMDAwMDI0NTkgMDAwMDAgbiAKMDAwMDAwMjUyMCAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxiOTVlYTRjZjcxYjU2NTA1YzM2MjlmMWE3ZDgyZjk5NT48Yjk1ZWE0Y2Y3MWI1NjUwNWMzNjI5ZjFhN2Q4MmY5OTU+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAoaHR0cDovL3d3dy5yZXBvcnRsYWIuY29tKQoKL0luZm8gMTQgMCBSCi9Sb290IDEzIDAgUgovU2l6ZSAxNwo+PgpzdGFydHhyZWYKOTg2NwolJUVPRgo=';
+            
+            // Create a temporary link element and trigger download
+            const link = document.createElement('a');
+            link.href = pdfData;
+            link.download = 'Radhika_Ramsen_Resume.pdf';
+            link.click();
+            
+            // Send email notification to Radhika
+            const notificationEmail = `mailto:radhikaramsen2002@gmail.com?subject=Resume Downloaded&body=Someone downloaded your resume from the portfolio website!`;
+            
+            // Open email in background (won't navigate away)
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = notificationEmail;
+            document.body.appendChild(iframe);
+            
+            // Remove iframe after a delay
+            setTimeout(() => {
+                document.body.removeChild(iframe);
+            }, 5000);
+        }
+
+        // Add focus visible styles for keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-nav');
+            }
+        });
+
+        document.addEventListener('mousedown', () => {
+            document.body.classList.remove('keyboard-nav');
+        });
+
+        // Announce page changes for screen readers
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    // Announce to screen readers
+                    const announcement = document.createElement('div');
+                    announcement.setAttribute('role', 'status');
+                    announcement.setAttribute('aria-live', 'polite');
+                    announcement.className = 'sr-only';
+                    announcement.textContent = `Navigating to ${targetSection.querySelector('h2, h1')?.textContent || targetId}`;
+                    document.body.appendChild(announcement);
+                    
+                    setTimeout(() => {
+                        announcement.remove();
+                    }, 1000);
+                }
+            });
+        });
+
+        // Add screen reader only class
+        const style = document.createElement('style');
+        style.textContent = `
+            .sr-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+                border-width: 0;
+            }
+            
+            body.keyboard-nav *:focus {
+                outline: 3px solid var(--primary);
+                outline-offset: 2px;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
